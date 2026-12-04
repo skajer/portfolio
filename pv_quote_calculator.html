@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renewable Energy Quote Calculator – Project Details</title>
+    <meta name="description" content="Quote calculator for a renewable energy installer: product catalog, automatic subsidies and tax relief, loan simulation and an admin panel. A full offer in minutes, at the client's home.">
+    <link rel="icon" type="image/x-icon" href="favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/project-details.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="project-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html#portfolio" class="nav-link">Portfolio</a>
+                    <a href="index.html#about" class="nav-link">About</a>
+                    <a href="index.html#opinie" class="nav-link">Testimonials</a>
+                    <a href="index.html#kontakt" class="nav-link">Contact</a>
+                </div>
+                <div class="mobile-nav">
+                    <button class="menu-toggle" aria-label="Menu" aria-expanded="false">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="project-details">
+            <section class="project-hero">
+                <div class="project-header">
+                    <h1>Renewable Energy Quote Calculator</h1>
+                    <p class="project-subtitle">A sales tool for a Polish PV and heat pump installer: from product choice to subsidies and loan installments in one screen</p>
+                    <div class="project-tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Vercel</span>
+                        <span class="tag">PWA</span>
+                    </div>
+                    <div class="project-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">Minutes</span>
+                            <span class="stat-label">From visit to full offer</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Product categories</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-overview">
+                <h2 class="section-title">Project overview</h2>
+                <div class="overview-grid">
+                    <div class="overview-item">
+                        <h3>The problem</h3>
+                        <p>Salespeople at a renewable energy company priced installations by hand. Each offer meant adding up equipment and installation costs, subtracting the right government subsidies, working out the thermal-modernisation tax relief for the client's tax bracket and estimating a loan installment from a bank's terms. It was slow, error-prone, and hard to do in front of the client.</p>
+                    </div>
+                    <div class="overview-item">
+                        <h3>The solution</h3>
+                        <p>A web calculator that does the whole quote. The salesperson picks the installation type and products, and the tool returns the gross price, subsidies, tax relief and a loan simulation. The full offer is ready in a few minutes, on a phone or laptop at the client's home.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-features pipeline-section">
+                <h2 class="section-title">Architecture</h2>
+                <p class="workflow-desc">A single-page app: the salesperson picks products and client details, the pricing engine does the rest. Prices and bank terms live in Firestore and are edited by the client.</p>
+                <div class="pipeline">
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">1 · Data &amp; admin</div>
+                        <div class="pipe-node t-store"><b>Firestore</b><span>products, banks, markups, installation costs</span></div>
+                        <div class="pipe-node t-process"><b>Admin panel</b><span>password-protected CRUD</span></div>
+                        <div class="pipe-node t-store"><b>Backup / restore</b><span>JSON download</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">2 · Salesperson input</div>
+                        <div class="pipe-node t-input"><b>Installation type</b><span>PV · storage · kits · turbines · heat pumps</span></div>
+                        <div class="pipe-node t-input"><b>Products &amp; options</b><span>panels, battery power, packages</span></div>
+                        <div class="pipe-node t-input"><b>Client details</b><span>tax bracket, down payment, term</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">3 · Pricing engine</div>
+                        <div class="pipe-node t-logic"><b>Base price</b><span>products + installation + markups</span></div>
+                        <div class="pipe-node t-logic"><b>Subsidies &amp; tax relief</b><span>per program and tax bracket</span></div>
+                        <div class="pipe-node t-logic"><b>Loan simulation</b><span>bank → monthly installment</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">4 · Offer</div>
+                        <div class="pipe-node t-output"><b>Offer summary</b><span>gross price, subsidies, net cost, installment</span></div>
+                        <div class="pipe-node t-output"><b>Works on mobile</b><span>PWA, used at the client's home</span></div>
+                    </div>
+                </div>
+                <div class="pipe-legend">
+                    <span><i style="background:#f472b6"></i>Trigger</span>
+                    <span><i style="background:#f5a623"></i>Input</span>
+                    <span><i style="background:#1bc0dd"></i>Processing</span>
+                    <span><i style="background:#a78bfa"></i>Logic</span>
+                    <span><i style="background:#fb923c"></i>Storage</span>
+                    <span><i style="background:#4ade80"></i>Output</span>
+                </div>
+            </section>
+
+            <section class="project-features">
+                <h2 class="section-title">Main features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Product catalog</h3>
+                        <p>PV panels, energy storage, inverters, complete kits, wind turbines and heat pumps, priced with installation costs included.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Subsidies &amp; tax relief</h3>
+                        <p>Available subsidies are deducted automatically; the thermal-modernisation relief is calculated for the selected tax bracket.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Loan simulation</h3>
+                        <p>Choose a bank, down payment and term – the monthly installment is calculated on the spot.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Admin panel</h3>
+                        <p>Management edits the product catalog, bank terms, markups and surcharges without touching code. Includes data backup and restore.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-conclusions">
+                <h2 class="section-title">Results</h2>
+                <div class="conclusions-content">
+                    <div class="key-achievements-section">
+                        <h3>Key achievements:</h3>
+                        <div class="achievements-list">
+                            <div class="achievement-item"><p>Manual price, subsidy and loan calculations replaced by one tool</p></div>
+                            <div class="achievement-item"><p>Complete offers prepared in minutes, directly at the client's home</p></div>
+                            <div class="achievement-item"><p>Prices and bank terms kept up to date by the client, without a developer</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <script src="js/case-study.js"></script>
+    </div>
+</body>
+</html>

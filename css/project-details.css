@@ -581,3 +581,113 @@ section h2 {
     margin-bottom: 3rem;
     color: var(--text-primary);
 }
+
+/* ===== Architecture pipeline diagram (case studies) ===== */
+.pipeline-section .workflow-desc { margin-bottom: 1.5rem; }
+
+.pipeline {
+    display: flex;
+    align-items: stretch;
+    margin-top: 1rem;
+}
+
+.pipe-stage {
+    flex: 1 1 0;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.pipe-stage-label {
+    font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    margin-bottom: 0.25rem;
+}
+
+.pipe-arrow {
+    flex: 0 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-color);
+    font-size: 1.3rem;
+}
+
+.pipe-node {
+    --node-color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--node-color);
+    border-radius: 6px;
+    padding: 0.55rem 0.7rem;
+    margin-top: 0.55rem;
+}
+
+.pipe-node b {
+    display: block;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.pipe-node span {
+    display: block;
+    font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+    word-break: break-word;
+}
+
+.pipe-node.t-trigger { --node-color: #f472b6; }
+.pipe-node.t-input   { --node-color: #f5a623; }
+.pipe-node.t-process { --node-color: #1bc0dd; }
+.pipe-node.t-logic   { --node-color: #a78bfa; }
+.pipe-node.t-output  { --node-color: #4ade80; }
+.pipe-node.t-store   { --node-color: #fb923c; }
+
+.pipe-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.pipe-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+}
+
+.file-tree {
+    font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    overflow-x: auto;
+    white-space: pre;
+    margin-top: 1rem;
+}
+
+.file-tree em { font-style: normal; color: var(--text-primary); }
+.file-tree small { font-size: 0.8rem; color: #5f6b73; }
+
+@media (max-width: 900px) {
+    .pipeline { flex-direction: column; }
+    .pipe-arrow { flex-basis: 30px; transform: rotate(90deg); }
+}

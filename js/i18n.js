@@ -22,7 +22,7 @@ window.I18N = {
             },
             nowadroga: {
                 title: "Therapy center website",
-                description: "Responsive site with contact form, mobile-first layout, and basic SEO optimization.",
+                description: "Redesigned site for an addiction therapy center: phone and NFZ info up front, team, FAQ, opening hours as Schema.org data. Static HTML/JS, no frameworks.",
                 details: "Details →"
             },
             gooseproduction: {
@@ -42,22 +42,22 @@ window.I18N = {
     },
     testimonials: {
         title: "What clients say",
-        subtitle: "Testimonials from people I had the pleasure to work with",
+        subtitle: "Verified reviews from my Fiverr clients – 4.7/5 from 84 reviews",
         list: [
             {
                 text: "Casper did an exceptional job on my project. His code was polished, bug-free, and showed deep technical knowledge. Fast delivery and great communication made working with him a pleasure.",
                 author: "Johann Schwarz",
-                position: "Germany"
+                position: "Germany · via Fiverr"
             },
             {
                 text: "Casper is a fantastic partner to work with. His professionalism, timeliness, and code quality are impressive. Highly recommended if you need solid work delivered before the deadline.",
                 author: "Hansel Annie",
-                position: "Canada"
+                position: "Canada · via Fiverr"
             },
             {
                 text: "Great collaboration. My requirements were difficult to explain, but thanks to Casper we achieved the intended result. Thank you again.",
                 author: "Roberto Buti",
-                position: "Italy"
+                position: "Italy · via Fiverr"
             }
         ]
     },
@@ -67,7 +67,6 @@ window.I18N = {
         form: {
             email: "Send email",
             fiverr: "Fiverr",
-            linkedin: "LinkedIn",
             github: "GitHub"
         }
     },
@@ -147,35 +146,6 @@ window.I18N = {
             clientRating: { value: "5/5", label: "Client rating" }
         },
         code: { voltageDetection: "Voltage anomaly detection in Node-RED" }
-    },
-    nowadroga: {
-        title: "Therapy clinic website",
-        subtitle: "Professional website for an addiction and co-dependency treatment center in Barlinek",
-        projectOverview: "Project overview",
-        projectHistory: "Project history",
-        historyText1: "The client needed a modern website that clearly presents therapeutic services and builds trust with potential patients.",
-        historyText2: "After consultations, we built a site combining a professional look with easy navigation and full mobile responsiveness.",
-        keyElements: "Key project elements",
-        components: {
-            responsiveDesign: { title: "Responsive design", desc: "Full optimization for mobile devices and various screen sizes" },
-            userInterface: { title: "Intuitive interface", desc: "Simple layout for easy navigation" },
-            content: { title: "Content", desc: "Professional copy tailored to the target audience" },
-            contactForm: { title: "Contact form", desc: "Straightforward communication between patients and the clinic" },
-            seo: { title: "SEO optimization", desc: "Structure and meta tags friendly to search engines" },
-            fastLoading: { title: "Fast loading", desc: "Asset optimization for better user experience" }
-        },
-        mainFeatures: "Main features",
-        features: {
-            presentation: { title: "Service presentation", desc: "Clear overview of clinic services and therapy options." },
-            aboutSection: { title: "About the therapist", desc: "Building trust through qualifications and experience." },
-            contactInfo: { title: "Contact information", desc: "Easy access to contact details and clinic location." }
-        },
-        gallery: "Gallery",
-        stats: {
-            codeLines: "Lines of code",
-            developmentTime: "Weeks of development",
-            clientRating: "Client rating"
-        }
     },
     gooseproduction: {
         title: "Goose Production – content pipeline",
@@ -289,57 +259,6 @@ window.applyTranslations = function (scope) {
             var desc = b("conclusions." + keys[i] + ".description");
             if (title && item.querySelector("h3")) item.querySelector("h3").textContent = title;
             if (desc && item.querySelector("p")) item.querySelector("p").textContent = desc;
-        });
-        return;
-    }
-
-    if (scope === "nowadroga") {
-        var n = function (key) { return g("nowadroga." + key); };
-        var el = document.querySelector(".project-header h1");
-        if (el) el.textContent = n("title") || el.textContent;
-        el = document.querySelector(".project-subtitle");
-        if (el) el.textContent = n("subtitle") || el.textContent;
-        el = document.querySelector("[data-section=\"projectOverview\"]");
-        if (el) el.textContent = n("projectOverview") || el.textContent;
-        var overviewH3 = document.querySelector(".overview-item h3");
-        if (overviewH3) overviewH3.textContent = n("projectHistory") || overviewH3.textContent;
-        var historyPs = document.querySelectorAll(".overview-item p");
-        if (historyPs.length >= 2) {
-            historyPs[0].textContent = n("historyText1") || historyPs[0].textContent;
-            historyPs[1].textContent = n("historyText2") || historyPs[1].textContent;
-        }
-        el = document.querySelector("[data-section=\"keyElements\"]");
-        if (el) el.textContent = n("keyElements") || el.textContent;
-        ["responsiveDesign", "userInterface", "content", "contactForm", "seo", "fastLoading"].forEach(function (key) {
-            var card = document.querySelector("[data-component=\"" + key + "\"]");
-            if (!card) return;
-            var title = n("components." + key + ".title");
-            var desc = n("components." + key + ".desc");
-            if (title && card.querySelector("h3")) card.querySelector("h3").textContent = title;
-            if (desc && card.querySelector("p")) card.querySelector("p").textContent = desc;
-        });
-        el = document.querySelector("[data-section=\"mainFeatures\"]");
-        if (el) el.textContent = n("mainFeatures") || el.textContent;
-        ["presentation", "aboutSection", "contactInfo"].forEach(function (key) {
-            var card = document.querySelector("[data-feature=\"" + key + "\"]");
-            if (!card) return;
-            var title = n("features." + key + ".title");
-            var desc = n("features." + key + ".desc");
-            if (title && card.querySelector("h3")) card.querySelector("h3").textContent = title;
-            if (desc && card.querySelector("p")) card.querySelector("p").textContent = desc;
-        });
-        el = document.querySelector("[data-section=\"gallery\"]");
-        if (el) el.textContent = n("gallery") || el.textContent;
-        document.querySelectorAll(".stat-item").forEach(function (item) {
-            var key = item.getAttribute("data-stat");
-            if (!key) return;
-            var label = n("stats." + key);
-            if (label && item.querySelector(".stat-label")) item.querySelector(".stat-label").textContent = label;
-        });
-        document.querySelectorAll("[data-translate]").forEach(function (e) {
-            var key = e.getAttribute("data-translate");
-            var text = n(key) || g(key);
-            if (typeof text === "string") e.textContent = text;
         });
         return;
     }

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Sales Reporting – Project Details</title>
+    <meta name="description" content="Python automation of weekly sales, salesman performance and supplier reports for a US retail company. 10–20 hours of manual Excel work saved every week.">
+    <link rel="icon" type="image/x-icon" href="favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/project-details.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="project-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html#portfolio" class="nav-link">Portfolio</a>
+                    <a href="index.html#about" class="nav-link">About</a>
+                    <a href="index.html#opinie" class="nav-link">Testimonials</a>
+                    <a href="index.html#kontakt" class="nav-link">Contact</a>
+                </div>
+                <div class="mobile-nav">
+                    <button class="menu-toggle" aria-label="Menu" aria-expanded="false">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="project-details">
+            <section class="project-hero">
+                <div class="project-header">
+                    <h1>Automated Sales Reporting</h1>
+                    <p class="project-subtitle">Weekly sales, salesman performance and supplier reports for a US retail company – generated and delivered without anyone opening Excel</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">pandas</span>
+                        <span class="tag">openpyxl</span>
+                        <span class="tag">Brevo API</span>
+                        <span class="tag">Task Scheduler</span>
+                    </div>
+                    <div class="project-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">10–20 h</span>
+                            <span class="stat-label">Saved every week</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">~290k</span>
+                            <span class="stat-label">Rows per export</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">Automated reports</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-overview">
+                <h2 class="section-title">Project overview</h2>
+                <div class="overview-grid">
+                    <div class="overview-item">
+                        <h3>The problem</h3>
+                        <p>The client, a retail company in the USA (via Fiverr), ran its sales on a system that exports raw data as OLAP CSV files: receipt headers, receipt lines, products, suppliers and salesmen. Every week someone had to merge these files by hand in Excel to see how each salesman performed and which supplier products were selling.</p>
+                        <p>That took 10–20 hours of manual work per week.</p>
+                    </div>
+                    <div class="overview-item">
+                        <h3>The solution</h3>
+                        <p>A set of Python scripts that read the exports straight from the shared Dropbox folder, join and clean the data, build finished Excel reports and email them to the management team. Windows Task Scheduler runs them every Monday at 7:00, so the reports are waiting in the inbox at the start of the week.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-features">
+                <h2 class="section-title">The three reports</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Salesman performance</h3>
+                        <p>Weekly sales per salesman for the last 7 days of available data, with salesman IDs mapped to names and a detailed breakdown per receipt.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Products per receipt</h3>
+                        <p>Average number of products sold on a receipt, per salesman – a quick signal of who upsells and who doesn't.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Supplier report</h3>
+                        <p>Products grouped by supplier, product line and type in one formatted workbook: a sheet per supplier, clickable table of contents, filters and sheet protection.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-features pipeline-section">
+                <h2 class="section-title">Architecture</h2>
+                <p class="workflow-desc">How the pieces fit together – from raw exports to a report in the inbox.</p>
+                <div class="pipeline">
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">1 · Trigger</div>
+                        <div class="pipe-node t-trigger"><b>Task Scheduler</b><span>every Monday 07:00 · schtasks</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">2 · Input</div>
+                        <div class="pipe-node t-input"><b>7 OLAP CSV exports</b><span>receipts, lines, products, suppliers, product lines, types, salesmen</span></div>
+                        <div class="pipe-node t-input"><b>Shared folder</b><span>synced from the sales system</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">3 · Processing</div>
+                        <div class="pipe-node t-process"><b>Load &amp; clean</b><span>pandas · latin-1 · date parsing</span></div>
+                        <div class="pipe-node t-logic"><b>Align date range</b><span>common window across files, last 7 days</span></div>
+                        <div class="pipe-node t-process"><b>Join &amp; map</b><span>receipts ↔ lines ↔ products · salesman ID → name</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">4 · Reports</div>
+                        <div class="pipe-node t-logic"><b>Salesman performance</b><span>weekly sales per salesman + detail</span></div>
+                        <div class="pipe-node t-logic"><b>Products per receipt</b><span>average basket size per salesman</span></div>
+                        <div class="pipe-node t-logic"><b>Supplier report</b><span>sheet per supplier, TOC, filters, protection</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">5 · Delivery</div>
+                        <div class="pipe-node t-output"><b>Excel workbooks</b><span>openpyxl formatting</span></div>
+                        <div class="pipe-node t-output"><b>Email to management</b><span>Brevo API</span></div>
+                        <div class="pipe-node t-trigger"><b>Retry on failure</b><span>up to 3 attempts, 5 min apart</span></div>
+                    </div>
+                </div>
+                <div class="pipe-legend">
+                    <span><i style="background:#f472b6"></i>Trigger</span>
+                    <span><i style="background:#f5a623"></i>Input</span>
+                    <span><i style="background:#1bc0dd"></i>Processing</span>
+                    <span><i style="background:#a78bfa"></i>Logic</span>
+                    <span><i style="background:#fb923c"></i>Storage</span>
+                    <span><i style="background:#4ade80"></i>Output</span>
+                </div>
+            </section>
+
+            <section class="project-features">
+                <h2 class="section-title">Code structure</h2>
+                <div class="file-tree">reports/
+├── <em>salesman_performance/</em>
+│   ├── salesman_performance.py      <small># weekly sales per salesman + detailed report</small>
+│   ├── salesman_mapping.py          <small># salesman ID → name, cached</small>
+│   └── config.py                    <small># input / output paths</small>
+├── <em>products_per_receipt/</em>
+│   ├── average_products_per_receipt.py
+│   └── setup_scheduler.bat          <small># Windows Task Scheduler, Mon 07:00</small>
+└── <em>supplier_report/</em>
+    ├── process_products_final_with_emails.py   <small># workbook build + email</small>
+    └── config.py                    <small># recipients, retries, API key from env</small></div>
+            </section>
+
+            <section class="project-conclusions">
+                <h2 class="section-title">Results</h2>
+                <div class="conclusions-content">
+                    <div class="conclusion-item">
+                        <h3>Data handling that holds up</h3>
+                        <p>The exports didn't always cover the same dates, so the scripts detect the common date range across files before calculating anything. Reports never mix weeks.</p>
+                    </div>
+                    <div class="key-achievements-section">
+                        <h3>Key achievements:</h3>
+                        <div class="achievements-list">
+                            <div class="achievement-item"><p>10–20 hours of manual Excel work removed every week</p></div>
+                            <div class="achievement-item"><p>The same report structure every week, ready before the working day starts</p></div>
+                            <div class="achievement-item"><p>Fully hands-off: generated and delivered by schedule</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <script src="js/case-study.js"></script>
+    </div>
+</body>
+</html>
