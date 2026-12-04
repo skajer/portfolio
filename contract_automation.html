@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Onboarding &amp; Contract Automation – Project Details</title>
+    <meta name="description" content="Client application form, admin panel and automatic filling of PDF contract templates for a renewable energy company. Node.js, Express, PostgreSQL.">
+    <link rel="icon" type="image/x-icon" href="favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/project-details.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="project-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html#portfolio" class="nav-link">Portfolio</a>
+                    <a href="index.html#about" class="nav-link">About</a>
+                    <a href="index.html#opinie" class="nav-link">Testimonials</a>
+                    <a href="index.html#kontakt" class="nav-link">Contact</a>
+                </div>
+                <div class="mobile-nav">
+                    <button class="menu-toggle" aria-label="Menu" aria-expanded="false">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="project-details">
+            <section class="project-hero">
+                <div class="project-header">
+                    <h1>Client Onboarding &amp; Contract Automation</h1>
+                    <p class="project-subtitle">From an online application form to a filled-in PDF contract – no retyping of client data</p>
+                    <div class="project-tags">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Express</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">PDF</span>
+                        <span class="tag">Google Apps Script</span>
+                        <span class="tag">JWT</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-overview">
+                <h2 class="section-title">Project overview</h2>
+                <div class="overview-grid">
+                    <div class="overview-item">
+                        <h3>The problem</h3>
+                        <p>A renewable energy company signed cooperation agreements with individuals and businesses. Every contract was prepared by hand: copying names, company numbers (NIP, REGON, KRS), addresses and other details from emails into Word or PDF templates. It was slow, and one typo in a company number meant a contract had to be redone.</p>
+                    </div>
+                    <div class="overview-item">
+                        <h3>The solution</h3>
+                        <p>A web system in three parts: an application form for clients, an admin panel for the office team, and a contract generator. Data entered once by the client flows straight into the right fields of the company's own PDF templates.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-features pipeline-section">
+                <h2 class="section-title">Architecture</h2>
+                <p class="workflow-desc">Three parts – client form, backend, admin panel – and a document pipeline that turns stored data into a ready contract.</p>
+                <div class="pipeline">
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">1 · Client</div>
+                        <div class="pipe-node t-input"><b>Application form</b><span>individual / company · validation · GDPR consents</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">2 · Backend</div>
+                        <div class="pipe-node t-process"><b>Express API</b><span>helmet · rate limit · CSRF · express-validator</span></div>
+                        <div class="pipe-node t-store"><b>PostgreSQL</b><span>client_applications, pdf_templates</span></div>
+                        <div class="pipe-node t-output"><b>Google Sheets log</b><span>Apps Script webhook</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">3 · Admin panel</div>
+                        <div class="pipe-node t-logic"><b>Login</b><span>JWT + bcrypt</span></div>
+                        <div class="pipe-node t-process"><b>Applications</b><span>status: new → contract sent → signed</span></div>
+                        <div class="pipe-node t-process"><b>Template manager</b><span>upload PDF, map fields to positions</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">4 · Document</div>
+                        <div class="pipe-node t-logic"><b>PDF generator</b><span>pdf-lib: fill AcroForm or draw text at mapped positions</span></div>
+                        <div class="pipe-node t-output"><b>E-signature</b><span>Autenti integration, status tracking</span></div>
+                    </div>
+                </div>
+                <div class="pipe-legend">
+                    <span><i style="background:#f472b6"></i>Trigger</span>
+                    <span><i style="background:#f5a623"></i>Input</span>
+                    <span><i style="background:#1bc0dd"></i>Processing</span>
+                    <span><i style="background:#a78bfa"></i>Logic</span>
+                    <span><i style="background:#fb923c"></i>Storage</span>
+                    <span><i style="background:#4ade80"></i>Output</span>
+                </div>
+            </section>
+
+            <section class="project-features">
+                <h2 class="section-title">Code structure</h2>
+                <div class="file-tree"><em>server.js</em>                     <small># Express API + security middleware</small>
+<em>middleware/</em>  auth.js · security.js · validators.js
+<em>routes/</em>      auth.js          <small># login, token verification</small>
+init-database.sql             <small># client_applications, pdf_templates</small>
+google-apps-script.js         <small># Google Sheets log</small>
+<em>js/</em>
+├── main.js                   <small># application form</small>
+├── admin.js                  <small># admin panel</small>
+├── template-manager.js       <small># PDF templates</small>
+├── pdf-mapper-new.js         <small># visual field mapping</small>
+├── pdf-form-filler.js        <small># filling AcroForm fields</small>
+├── pdf-acroform-generator.js <small># mapped positions → AcroForm</small>
+└── autenti-integration.js    <small># e-signature</small></div>
+            </section>
+
+            <section class="project-features">
+                <h2 class="section-title">How it works</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Application form</h3>
+                        <p>Separate paths for individuals and companies, field validation and GDPR consents. Each application is stored in PostgreSQL and logged to a Google Sheet for the team.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Mappable PDF templates</h3>
+                        <p>Admins upload contract templates and map form fields to positions in the PDF. Adding a new contract type doesn't require a developer.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Admin panel</h3>
+                        <p>Login-protected list of applications with statuses – from new application, through contract sent, to signed.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Security</h3>
+                        <p>Customer personal data is protected: JWT authentication, hashed passwords, CSRF protection and closed API endpoints.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-conclusions">
+                <h2 class="section-title">Results</h2>
+                <div class="conclusions-content">
+                    <div class="key-achievements-section">
+                        <h3>Key achievements:</h3>
+                        <div class="achievements-list">
+                            <div class="achievement-item"><p>Manual retyping of client data into contracts eliminated</p></div>
+                            <div class="achievement-item"><p>Fewer errors in company numbers and addresses – data is entered once, by the client</p></div>
+                            <div class="achievement-item"><p>One place to track every application and contract status</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <script src="js/case-study.js"></script>
+    </div>
+</body>
+</html>
