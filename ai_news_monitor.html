@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Monitor – Project Details</title>
+    <meta name="description" content="Multi-stage AI pipeline in n8n: collects AI and automation news from 32 sources, verifies every claim against the source and leaves the final decision to a human. Runs on a Raspberry Pi 3.">
+    <link rel="icon" type="image/x-icon" href="favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/project-details.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="project-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html#portfolio" class="nav-link">Portfolio</a>
+                    <a href="index.html#about" class="nav-link">About</a>
+                    <a href="index.html#opinie" class="nav-link">Testimonials</a>
+                    <a href="index.html#kontakt" class="nav-link">Contact</a>
+                </div>
+                <div class="mobile-nav">
+                    <button class="menu-toggle" aria-label="Menu" aria-expanded="false">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="project-details">
+            <section class="project-hero">
+                <div class="project-header">
+                    <h1>AI News Monitor</h1>
+                    <p class="project-subtitle">A four-stage AI pipeline in n8n that finds AI and automation news, checks every claim against its source and hands a short draft to a human</p>
+                    <div class="project-tags">
+                        <span class="tag">n8n</span>
+                        <span class="tag">Claude API</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Raspberry Pi</span>
+                    </div>
+                    <div class="project-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">32</span>
+                            <span class="stat-label">Sources per run</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">4</span>
+                            <span class="stat-label">Separate AI stages</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">~$0.04</span>
+                            <span class="stat-label">API cost, first 7.5 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-overview">
+                <h2 class="section-title">Project overview</h2>
+                <div class="overview-grid">
+                    <div class="overview-item">
+                        <h3>The problem</h3>
+                        <p>AI and automation tools change daily, and the news is spread over vendor blogs, changelogs, GitHub releases and Hacker News. Most of it is noise, and the same story shows up in several places.</p>
+                        <p>Asking one model to "summarise the news" is risky: it can write down something the source never said.</p>
+                    </div>
+                    <div class="overview-item">
+                        <h3>The solution</h3>
+                        <p>A personal project: a workflow that runs every 15 minutes and splits the job into small steps. AI rates, extracts, writes and reviews. Plain code sits between the steps and decides what moves on.</p>
+                        <p>Nothing is published automatically. Every draft waits for a human in a form.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-features pipeline-section">
+                <h2 class="section-title">Architecture</h2>
+                <p class="workflow-desc">A fixed workflow, not an autonomous agent: the model proposes, the code decides, a human approves.</p>
+                <div class="pipeline">
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">1 · Collect</div>
+                        <div class="pipe-node t-trigger"><b>Schedule</b><span>every 15 minutes</span></div>
+                        <div class="pipe-node t-input"><b>31 RSS/Atom feeds</b><span>blogs, changelogs, releases, status pages</span></div>
+                        <div class="pipe-node t-input"><b>Hacker News API</b><span>one failed source does not stop the run</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">2 · Deduplicate</div>
+                        <div class="pipe-node t-logic"><b>Exact match</b><span>normalised URL against stored items</span></div>
+                        <div class="pipe-node t-logic"><b>Near match</b><span>same target link or similar title</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">3 · Rate</div>
+                        <div class="pipe-node t-process"><b>AI 1: importance</b><span>batches of 10, forced JSON schema, scale 0–3</span></div>
+                        <div class="pipe-node t-logic"><b>Threshold</b><span>2 and above moves on</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">4 · Verify</div>
+                        <div class="pipe-node t-process"><b>AI 2: evidence</b><span>claims with word-for-word quotes</span></div>
+                        <div class="pipe-node t-logic"><b>Quote check</b><span>is the quote really in the source?</span></div>
+                        <div class="pipe-node t-logic"><b>Second source rule</b><span>third-party reports need independent confirmation</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">5 · Write</div>
+                        <div class="pipe-node t-process"><b>AI 3: draft</b><span>only from confirmed facts</span></div>
+                        <div class="pipe-node t-process"><b>AI 4: review</b><span>objections send it back, 2 attempts at most</span></div>
+                    </div>
+                    <div class="pipe-arrow">→</div>
+                    <div class="pipe-stage">
+                        <div class="pipe-stage-label">6 · Decide</div>
+                        <div class="pipe-node t-store"><b>n8n Data Tables</b><span>every item, status and reason</span></div>
+                        <div class="pipe-node t-output"><b>Approval form</b><span>approve, reject with a reason, or postpone</span></div>
+                    </div>
+                </div>
+                <div class="pipe-legend">
+                    <span><i style="background:#f472b6"></i>Trigger</span>
+                    <span><i style="background:#f5a623"></i>Input</span>
+                    <span><i style="background:#1bc0dd"></i>AI step</span>
+                    <span><i style="background:#a78bfa"></i>Code check</span>
+                    <span><i style="background:#fb923c"></i>Storage</span>
+                    <span><i style="background:#4ade80"></i>Output</span>
+                </div>
+            </section>
+
+            <section class="project-features">
+                <h2 class="section-title">How it keeps the AI honest</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Quotes checked by code</h3>
+                        <p>The model has to back each claim with a literal quote. Code then searches for that quote in the source text. If it is not there, the claim is dropped.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Primary vs. secondary sources</h3>
+                        <p>A vendor writing about its own product is enough on its own. Anyone else needs a second, independent domain. A Hacker News thread about the same article does not count.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>No draft without evidence</h3>
+                        <p>If nothing can be confirmed, the topic is marked as unconfirmed and no text is written at all.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-features">
+                <h2 class="section-title">What went wrong, and what I changed</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>178 green runs, zero results</h3>
+                        <p>On the Raspberry Pi every run ended with "Success" while the API rejected every call, because the account behind the key had no credit. Now a run fails with the reason if the API rejects every rating request.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>A database that grew to 2.5 GB</h3>
+                        <p>Importing the workflow through the browser dropped the setting that skips saving successful runs. I now deploy from the command line. After the clean-up the database is 6.7 MB.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>One source took over</h3>
+                        <p>In an early full run, 3 of 5 drafts came from a single changelog, and I rejected all three. Each source is now limited to 2 drafts per run.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="project-conclusions">
+                <h2 class="section-title">Results</h2>
+                <div class="conclusions-content">
+                    <div class="conclusion-item">
+                        <h3>First 7.5 hours on a Raspberry Pi 3 with 1 GB of RAM</h3>
+                        <p>Measured on 22–23 December 2026: 31 scheduled runs, no failed runs. The model behind all four stages is Claude Haiku 5.5.</p>
+                    </div>
+                    <div class="key-achievements-section">
+                        <h3>What came out:</h3>
+                        <div class="achievements-list">
+                            <div class="achievement-item"><p>111 topics rated: 86 filtered out as not important enough</p></div>
+                            <div class="achievement-item"><p>17 drafts written and passed to human review</p></div>
+                            <div class="achievement-item"><p>8 topics stopped because the facts could not be confirmed</p></div>
+                            <div class="achievement-item"><p>45 automated tests cover the checks between the AI stages</p></div>
+                        </div>
+                    </div>
+                    <div class="conclusion-item">
+                        <h3>Known limits</h3>
+                        <p>The same story under two very different titles can still slip through as two topics. "Primary source" is set per feed, not per claim. Draft quality has been judged by reading, not with a formal evaluation set.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <script src="js/case-study.js"></script>
+    </div>
+</body>
+</html>
